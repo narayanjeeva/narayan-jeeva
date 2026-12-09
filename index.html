@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narayan Jeeva KJ — Student &amp; Developer</title>
+  <meta name="description" content="Portfolio of Narayan Jeeva KJ — 19-year-old B.Tech Computer Science student at Amal Jyothi College from Alappuzha, Kerala." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Mesh Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Real-Time 3D Interactive Canvas -->
+  <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- Frosted Glass Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-mark">N</span>
+        <span>Narayan Jeeva KJ</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle Light / Dark">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="status-dot"></span>
+            <span>B.Tech Computer Science &bull; Alappuzha, Kerala</span>
+          </div>
+          <h1 class="hero-title">
+            Narayan<br />
+            <span class="gradient-text">Jeeva KJ.</span>
+          </h1>
+          <p class="hero-subtitle">
+            19-year-old Student &amp; Developer crafting software from bare-metal <strong>C &amp; MASM</strong> to mathematical models in <strong>MATLAB</strong> and <strong>Python</strong>.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+
+        <!-- macOS-style Developer Card -->
+        <div class="hero-terminal reveal" data-tilt>
+          <div class="terminal-chrome">
+            <div class="traffic-lights">
+              <span class="tl tl-red"></span>
+              <span class="tl tl-yellow"></span>
+              <span class="tl tl-green"></span>
+            </div>
+            <span class="terminal-title">narayan — profile.c</span>
+            <span class="terminal-lang">C / ASM</span>
+          </div>
+          <pre class="terminal-body"><code><span class="tok-kw">#include</span> <span class="tok-str">&lt;stdio.h&gt;</span>
+
+<span class="tok-type">typedef struct</span> {
+  <span class="tok-type">char</span> *name;
+  <span class="tok-type">int</span>   age;
+  <span class="tok-type">char</span> *college;
+  <span class="tok-type">char</span> *home;
+} <span class="tok-fn">Developer</span>;
+
+<span class="tok-type">int</span> <span class="tok-fn">main</span>(<span class="tok-type">void</span>) {
+  <span class="tok-fn">Developer</span> me = {
+    .name    = <span class="tok-str">"Narayan Jeeva KJ"</span>,
+    .age     = <span class="tok-num">19</span>,
+    .college = <span class="tok-str">"Amal Jyothi College"</span>,
+    .home    = <span class="tok-str">"Alappuzha, Kerala"</span>
+  };
+  <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre>
+          <div class="terminal-footer">
+            <span class="pulse-ring"></span>
+            <span>Ready for new challenges &amp; collaborations</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Bento Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">About</span>
+          <h2 class="section-title">Precision from the inside out.</h2>
+        </div>
+
+        <div class="bento-grid about-grid">
+          <article class="card spotlight bento-large reveal" data-tilt>
+            <div class="card-badge">Overview</div>
+            <p class="lead-text">
+              I'm <strong>Narayan Jeeva KJ</strong>, a 19-year-old B.Tech Computer Science student at <strong>Amal Jyothi College</strong>, rooted in the backwaters of <strong>Alappuzha, Kerala</strong>.
+            </p>
+            <p class="body-text">
+              I'm fascinated by how abstraction layers connect—from x86 assembly registers in MASM and memory pointers in C to object-oriented systems in C++ and Java, relational queries in SQL, and discrete mathematics in MATLAB.
+            </p>
+          </article>
+
+          <div class="bento-stack">
+            <article class="card spotlight bento-stat reveal" data-tilt>
+              <span class="stat-label">Age</span>
+              <span class="stat-value gradient-text">19</span>
+              <span class="stat-sub">B.Tech CS Undergraduate</span>
+            </article>
+            <article class="card spotlight bento-stat reveal" data-tilt>
+              <span class="stat-label">Hometown</span>
+              <span class="stat-value">Alappuzha</span>
+              <span class="stat-sub">Kerala, India</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Capabilities</span>
+          <h2 class="section-title">Languages &amp; Foundations</h2>
+          <p class="section-desc">A versatile toolkit spanning systems programming, object-oriented design, databases, and mathematical computing.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card spotlight skill-card reveal" data-tilt>
+            <div class="skill-top">
+              <div class="skill-icon">C</div>
+              <span class="skill-tag">Systems</span>
+            </div>
+            <h3>C Programming</h3>
+            <p>Pointers, memory management, structured logic, and assembly interfacing.</p>
+          </article>
+
+          <article class="card spotlight skill-card reveal" data-tilt>
+            <div class="skill-top">
+              <div class="skill-icon">C++</div>
+              <span class="skill-tag">OOP &amp; DSA</span>
+            </div>
+            <h3>C++</h3>
+            <p>Object-oriented architecture, STL containers, and algorithmic problem solving.</p>
+          </article>
+
+          <article class="card spotlight skill-card reveal" data-tilt>
+            <div class="skill-top">
+              <div class="skill-icon">Py</div>
+              <span class="skill-tag">Scripting</span>
+            </div>
+            <h3>Python</h3>
+            <p>Clean, expressive scripts, automation, and rapid prototyping.</p>
+          </article>
+
+          <article class="card spotlight skill-card reveal" data-tilt>
+            <div class="skill-top">
+              <div class="skill-icon">SQL</div>
+              <span class="skill-tag">Databases</span>
+            </div>
+            <h3>SQL</h3>
+            <p>Relational schemas, joins, normalization, and structured data queries.</p>
+          </article>
+
+          <article class="card spotlight skill-card reveal" data-tilt>
+            <div class="skill-top">
+              <div class="skill-icon">Jv</div>
+              <span class="skill-tag">Applications</span>
+            </div>
+            <h3>Java</h3>
+            <p>Class-based design, encapsulation, and portable software components.</p>
+          </article>
+
+          <article class="card spotlight skill-card reveal" data-tilt>
+            <div class="skill-top">
+              <div class="skill-icon">ASM</div>
+              <span class="skill-tag">Low-Level &amp; Math</span>
+            </div>
+            <h3>MASM &amp; MATLAB</h3>
+            <p>x86 assembly routines and set-theoretic mathematical modeling.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Selected Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-desc">Interactive engineering projects you can test right here.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: C & MASM Calculator -->
+          <article class="card spotlight project-card reveal" data-tilt>
+            <div class="project-meta">
+              <span class="project-tag">Systems &amp; Assembly</span>
+              <span class="project-num">01</span>
+            </div>
+            <h3 class="project-title">Simple Calculator using C &amp; MASM</h3>
+            <p class="project-desc">
+              A hybrid arithmetic calculator pairing a C front-end with Microsoft Macro Assembler (MASM) procedures—executing register-level arithmetic (`AX`, `BX`) to bridge high-level code with x86 hardware.
+            </p>
+            <div class="project-stack">
+              <span>C</span>
+              <span>MASM</span>
+              <span>x86 Registers</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-demo" data-open-modal="calcModal">
+                <span>Launch Interactive Demo</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: MATLAB Social Network -->
+          <article class="card spotlight project-card reveal" data-tilt>
+            <div class="project-meta">
+              <span class="project-tag">Discrete Mathematics</span>
+              <span class="project-num">02</span>
+            </div>
+            <h3 class="project-title">Social Network using Sets &amp; Relations</h3>
+            <p class="project-desc">
+              A MATLAB model of social graphs built on set theory and binary relations—computing mutual connections, adjacency matrices, and testing reflexive, symmetric, and transitive properties.
+            </p>
+            <div class="project-stack">
+              <span>MATLAB</span>
+              <span>Set Theory</span>
+              <span>Binary Relations</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-demo" data-open-modal="networkModal">
+                <span>Explore Relation Visualizer</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Academic Journey</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <article class="card spotlight education-card reveal">
+          <div class="edu-main">
+            <span class="edu-badge">B.Tech Undergraduate</span>
+            <h3>Bachelor of Technology in Computer Science</h3>
+            <p class="edu-institution">Amal Jyothi College of Engineering</p>
+            <p class="edu-desc">
+              Building strong foundations in programming, computer organization &amp; assembly, database management systems, and discrete mathematical structures.
+            </p>
+          </div>
+          <div class="edu-side">
+            <span class="edu-status">Currently Enrolled</span>
+            <span class="edu-location">Kerala, India</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container contact-container reveal">
+        <span class="eyebrow">Connect</span>
+        <h2 class="section-title">Let's build something remarkable.</h2>
+        <p class="section-desc">
+          Open to student collaborations, open-source projects, and learning opportunities.
+        </p>
+
+        <div class="contact-links">
+          <a href="mailto:narayanjeevakj@example.com" class="contact-pill" aria-label="Email Narayan Jeeva KJ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Email</span>
+          </a>
+
+          <button type="button" class="contact-pill" id="copyEmailBtn" data-email="narayanjeevakj@example.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Email</span>
+          </button>
+
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="contact-pill" aria-label="GitHub Profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-pill" aria-label="LinkedIn Profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Narayan Jeeva KJ. Crafted with precision.</p>
+      <p class="footer-loc">Alappuzha, Kerala &bull; India</p>
+    </div>
+  </footer>
+
+  <!-- Modal 1: C & MASM Calculator Demo -->
+  <div class="modal-backdrop" id="calcModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="calcModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Interactive Simulation</span>
+          <h3 id="calcModalTitle">C &amp; MASM Register Calculator</h3>
+        </div>
+        <button class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="calc-inputs">
+          <label>
+            <span>Operand A (AX)</span>
+            <input type="number" id="calcA" value="24" />
+          </label>
+          <label>
+            <span>Operation</span>
+            <select id="calcOp">
+              <option value="ADD">ADD (+)</option>
+              <option value="SUB">SUB (-)</option>
+              <option value="MUL">IMUL (*)</option>
+              <option value="DIV">IDIV (/)</option>
+            </select>
+          </label>
+          <label>
+            <span>Operand B (BX)</span>
+            <input type="number" id="calcB" value="6" />
+          </label>
+        </div>
+        <div class="asm-trace" id="asmTrace"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: MATLAB Social Network Sets & Relations Visualizer -->
+  <div class="modal-backdrop" id="networkModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="networkModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Discrete Math Simulation</span>
+          <h3 id="networkModalTitle">Social Network: Sets &amp; Relations</h3>
+        </div>
+        <button class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-hint">Click any two users below to toggle a friendship relation (a, b) &isin; R and inspect set properties:</p>
+        <div class="network-layout">
+          <svg class="network-svg" id="networkSvg" viewBox="0 0 320 240" aria-label="Social Network Graph"></svg>
+          <div class="network-info">
+            <div class="node-selector" id="nodeSelector"></div>
+            <div class="relation-stats" id="relationStats"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
